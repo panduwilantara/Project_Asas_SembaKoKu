@@ -21,7 +21,7 @@ app.use("/api/pesanan", pesananRoutes);
 app.get("/", (req, res) => {
   res
     .status(200)
-    .json({ success: true, message: "selamat datang di rest api sembakoku!" });
+    .json({ success: true, message: "hello there, ini rest api sembakoku" });
 });
 
 export default app
