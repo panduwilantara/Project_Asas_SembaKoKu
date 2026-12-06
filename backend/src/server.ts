@@ -24,6 +24,4 @@ app.get("/", (req, res) => {
     .json({ success: true, message: "selamat datang di rest api sembakoku!" });
 });
 
-app.listen(PORT, () => {
-  console.log(`server berjalan di http://localhost:${PORT}`);
-});
+export default app
