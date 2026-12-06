@@ -1,0 +1,13 @@
+# Ignore Node.js
+node_modules/
+dist/
+
+# Ignore environment variables
+.env
+
+# Ignore Flutter build
+frontend/build/
+frontend/.dart_tool/
+frontend/.packages/
+frontend/android/.gradle/
+frontend/ios/Pods/
