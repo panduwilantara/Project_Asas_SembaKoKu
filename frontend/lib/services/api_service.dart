@@ -4,7 +4,8 @@ import 'package:shared_preferences/shared_preferences.dart';
 import '../models/user.dart';
 
 class ApiService {
-  static const String baseUrl = 'https://project-asas-sembakoku-backend.vercel.app';
+static const String baseUrl =
+      'https://project-asas-sembakoku-backend.vercel.app/api';
 
   static Future<Map<String, dynamic>> login(
     String email,
