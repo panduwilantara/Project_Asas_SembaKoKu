@@ -4,7 +4,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import '../models/user.dart';
 
 class ApiService {
-  static const String baseUrl = 'http://192.168.1.63:5001/api';
+  static const String baseUrl = 'https://project-asas-sembakoku-backend.vercel.app';
 
   static Future<Map<String, dynamic>> login(
     String email,
