@@ -25,7 +25,7 @@ export const createKategori = async (req: Request, res: Response) => {
     if (!nama_kategori) {
       return res.status(400).json({
         success: false,
-        message: "nama kategori wajib diisi!",
+        message: "nama kategori wajib diisi",
       });
     }
 

@@ -3,7 +3,6 @@ import { Pool } from "pg";
 import db from "../config/db";
 
 export const createPesanan = async (req: Request, res: Response) => {
-  // Mengambil client dari pool PostgreSQL untuk Transaksi
   const client = await (db as any).pool.connect();
 
   try {
@@ -16,12 +15,11 @@ export const createPesanan = async (req: Request, res: Response) => {
       await client.query("ROLLBACK");
       return res
         .status(400)
-        .json({ success: false, message: "keranjang belanja kosong!" });
+        .json({ success: false, message: "keranjang belanja kosong" });
     }
 
     let totalHarga = 0;
 
-    // 1. Validasi stok
     for (const item of items) {
       const produkResult: any = await client.query(
         "select stok, harga from produk where id = $1",
@@ -51,14 +49,12 @@ export const createPesanan = async (req: Request, res: Response) => {
       totalHarga += produkResult.rows[0].harga * item.jumlah;
     }
 
-    // 2. Simpan ke tabel pesanan
     const pesananResult: any = await client.query(
       "insert into pesanan (user_id, total_harga, status) values ($1, $2, 'menunggu') returning id",
       [userId, totalHarga],
     );
     const pesananId = pesananResult.rows[0].id;
 
-    // 3. Simpan ke pesanan_detail dan kurangi stok
     for (const item of items) {
       const produkResult: any = await client.query(
         "select harga from produk where id = $1",
@@ -81,7 +77,7 @@ export const createPesanan = async (req: Request, res: Response) => {
 
     res.status(201).json({
       success: true,
-      message: "pesanan berhasil dibuat!",
+      message: "pesanan berhasil dibuat",
       data: { pesanan_id: pesananId, total_harga: totalHarga },
     });
   } catch (error: any) {

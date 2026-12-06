@@ -36,7 +36,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
           backgroundColor: Colors.black,
         ),
       );
-      Navigator.pop(context); // Kembali ke halaman login
+      Navigator.pop(context); 
     } else {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(content: Text(result['message']), backgroundColor: Colors.red),
@@ -47,7 +47,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xFFF5F5F5), // Latar abu-abu terang
+      backgroundColor: const Color(0xFFF5F5F5), 
       appBar: AppBar(
         title: const Text(
           'Daftar Akun Baru',
@@ -77,7 +77,6 @@ class _RegisterScreenState extends State<RegisterScreen> {
               ),
               const SizedBox(height: 16),
 
-              // Kotak Input Password (Kustomisasi B&W)
               TextField(
                 controller: _passwordController,
                 obscureText: _obscurePassword,
@@ -105,7 +104,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                 child: ElevatedButton(
                   onPressed: _isLoading ? null : _handleRegister,
                   style: ElevatedButton.styleFrom(
-                    backgroundColor: Colors.black, // Tombol jadi hitam
+                    backgroundColor: Colors.black, 
                     shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(10),
                     ),
@@ -129,7 +128,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
     );
   }
 
-  // Widget bantuan untuk membuat TextField dengan gaya seragam
+  
   Widget _buildTextField({
     required TextEditingController controller,
     required String hint,
@@ -141,7 +140,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
       keyboardType: keyboardType,
       decoration: InputDecoration(
         hintText: hint,
-        prefixIcon: Icon(icon, color: Colors.black), // Ikon jadi hitam
+        prefixIcon: Icon(icon, color: Colors.black), 
       ),
     );
   }

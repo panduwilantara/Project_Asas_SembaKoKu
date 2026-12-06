@@ -18,7 +18,7 @@ class _TambahProdukScreenState extends State<TambahProdukScreen> {
   final _deskripsiController = TextEditingController();
   final _kategoriController = TextEditingController(
     text: '1',
-  ); // Default ID Kategori
+  ); 
 
   File? _imageFile;
   bool _isLoading = false;
@@ -66,7 +66,7 @@ class _TambahProdukScreenState extends State<TambahProdukScreen> {
           backgroundColor: Colors.green,
         ),
       );
-      Navigator.pop(context); // Kembali ke halaman kelola produk
+      Navigator.pop(context);
     } else {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(content: Text(result['message']), backgroundColor: Colors.red),

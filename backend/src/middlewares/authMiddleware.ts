@@ -12,17 +12,17 @@ export const verifyToken = (
   if (!token) {
     return res.status(401).json({
       success: false,
-      message: "akses ditolak, token tidak ditemukan!",
+      message: "akses ditolak",
     });
   }
 
-  const secretKey = process.env.JWT_SECRET || "rahasia_super_aman_sembakoku";
+  const secretKey = process.env.JWT_SECRET || "bebek";
 
   jwt.verify(token, secretKey, (err, decoded) => {
     if (err) {
       return res.status(403).json({
         success: false,
-        message: "token tidak valid atau kadaluarsa!",
+        message: "token tidak valid atau kadaluarsa",
       });
     }
     (req as any).user = decoded;
@@ -41,7 +41,7 @@ export const verifyAdmin = (
   } else {
     return res.status(403).json({
       success: false,
-      message: "akses ditolak, hanya admin yang diizinkan!",
+      message: "akses ditolak",
     });
   }
 };

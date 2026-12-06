@@ -23,7 +23,6 @@ class MyApp extends StatelessWidget {
       title: 'SembakoKu',
       debugShowCheckedModeBanner: false,
       theme: ThemeData(
-        // ... (Biarkan tema Hitam/Putih/Abu-abu yang tadi tetap di sini) ...
         brightness: Brightness.light,
         primaryColor: Colors.black,
         scaffoldBackgroundColor: const Color(0xFFF5F5F5),
@@ -33,10 +32,10 @@ class MyApp extends StatelessWidget {
           surface: Colors.white,
         ),
         appBarTheme: const AppBarTheme(
-          backgroundColor: Colors.white, // Ubah jadi putih
-          foregroundColor: Colors.black, // Teks & ikon jadi hitam
+          backgroundColor: Colors.white, 
+          foregroundColor: Colors.black, 
           elevation: 0,
-          centerTitle: false, // Biarkan rata kiri (standar Android modern)
+          centerTitle: false,
           scrolledUnderElevation: 0,
         ),
         elevatedButtonTheme: ElevatedButtonThemeData(
@@ -66,7 +65,7 @@ class MyApp extends StatelessWidget {
         ),
         useMaterial3: true,
       ),
-      initialRoute: '/login', // <-- Ubah ini agar Splash muncul pertama kali
+      initialRoute: '/login', 
       routes: {
         '/login': (context) => const LoginScreen(),
         '/register': (context) => const RegisterScreen(),

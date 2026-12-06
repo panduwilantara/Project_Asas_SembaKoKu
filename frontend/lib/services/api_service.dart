@@ -268,7 +268,7 @@ class ApiService {
     required String stok,
     required String satuan,
     required String deskripsi,
-    String? filePath, // Boleh null kalau tidak ganti gambar
+    String? filePath, 
   }) async {
     try {
       String? token = await getToken();

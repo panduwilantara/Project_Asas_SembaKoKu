@@ -2,7 +2,7 @@ import express, { Application, Request, Response } from "express";
 import cors from "cors";
 import "./config/db";
 import authRoutes from "./routes/authRoutes";
-import pesananRoutes from "./routes/pesananRoutes"; // Harus ada ini
+import pesananRoutes from "./routes/pesananRoutes"; 
 import kategoriRoutes from "./routes/kategoriRoutes";
 import produkRoutes from "./routes/produkRoutes";
 
@@ -16,7 +16,7 @@ app.use(express.urlencoded({ extended: true }));
 app.use("/api/auth", authRoutes);
 app.use("/api/kategori", kategoriRoutes);
 app.use("/api/produk", produkRoutes);
-app.use("/api/pesanan", pesananRoutes); // Harus ada ini
+app.use("/api/pesanan", pesananRoutes);
 
 app.get("/", (req, res) => {
   res

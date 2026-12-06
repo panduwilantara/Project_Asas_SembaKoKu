@@ -10,7 +10,7 @@ export const register = async (req: Request, res: Response) => {
     if (!nama || !email || !password) {
       return res.status(400).json({
         success: false,
-        message: "nama, email, dan password wajib diisi!",
+        message: "nama, email, dan password wajib diisi",
       });
     }
 
@@ -22,7 +22,7 @@ export const register = async (req: Request, res: Response) => {
     if (existingUser.rows.length > 0) {
       return res.status(400).json({
         success: false,
-        message: "email sudah terdaftar!",
+        message: "email sudah terdaftar",
       });
     }
 
@@ -37,13 +37,13 @@ export const register = async (req: Request, res: Response) => {
 
     res.status(201).json({
       success: true,
-      message: "registrasi berhasil! silakan login.",
+      message: "registrasi berhasil",
       data: null,
     });
   } catch (error: any) {
     res.status(500).json({
       success: false,
-      message: "terjadi kesalahan pada server",
+      message: "terjadi kesalahan",
       error: error.message,
     });
   }

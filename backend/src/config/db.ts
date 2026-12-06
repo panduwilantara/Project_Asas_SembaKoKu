@@ -17,11 +17,11 @@ const pool = new Pool({
 pool
   .connect()
   .then((client) => {
-    console.log("berhasil terhubung ke database postgresql (aiven)!");
+    console.log("berhasil terhubung");
     client.release();
   })
   .catch((err) => {
-    console.error("gagal terhubung ke database:", err.message);
+    console.error("gagal terhubung", err.message);
   });
 
 export default {

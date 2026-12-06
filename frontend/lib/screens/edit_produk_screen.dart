@@ -64,7 +64,7 @@ class _EditProdukScreenState extends State<EditProdukScreen> {
       stok: _stokController.text,
       satuan: _satuanController.text,
       deskripsi: _deskripsiController.text,
-      filePath: _imageFile?.path, // Boleh null kalau tidak ganti foto
+      filePath: _imageFile?.path,
     );
 
     if (!mounted) return;
@@ -77,7 +77,7 @@ class _EditProdukScreenState extends State<EditProdukScreen> {
           backgroundColor: Colors.green,
         ),
       );
-      Navigator.pop(context); // Kembali ke halaman kelola produk
+      Navigator.pop(context); 
     } else {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(content: Text(result['message']), backgroundColor: Colors.red),
